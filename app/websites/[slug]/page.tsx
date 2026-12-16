@@ -42,7 +42,7 @@ export default async function SitePage({ params }: Props) {
   const url = absoluteUrl(`/websites/${site.slug}/`)
 
   return (
-    <article className="max-w-[1100px] mx-auto px-6 py-6">
+    <article className="max-w-[1200px] mx-auto px-5 md:px-8 py-10 md:py-14">
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -67,50 +67,52 @@ export default async function SitePage({ params }: Props) {
         }}
       />
 
-      <nav aria-label="Breadcrumb" className="text-sm text-gray-500 mb-4">
-        <Link href="/" className="hover:underline">Home</Link> / <Link href="/websites/" className="hover:underline">Useful Websites</Link> / <span className="text-gray-700">{site.name}</span>
+      <nav aria-label="Breadcrumb" className="text-sm text-mist mb-8">
+        <ol className="flex flex-wrap gap-2">
+          <li><Link href="/" className="hover:text-ink hover:underline underline-offset-4">Home</Link><span aria-hidden="true" className="ml-2">/</span></li>
+          <li><Link href="/websites/" className="hover:text-ink hover:underline underline-offset-4">Useful websites</Link><span aria-hidden="true" className="ml-2">/</span></li>
+          <li aria-current="page" className="text-ink">{site.name}</li>
+        </ol>
       </nav>
 
       <div className="md:flex md:gap-10 md:items-center">
-        <div className="md:w-[55%] overflow-hidden rounded-xl shadow-[0px_4px_17px_-5px_rgba(0,0,0,0.6)] bg-gray-900">
+        <div className="md:w-[55%] overflow-hidden border border-line bg-ink">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={siteImage(site)} alt={`${site.name} website preview`} width={1200} height={630} fetchPriority="high" className="w-full aspect-[1200/630] object-cover" />
         </div>
         <header className="mt-6 md:mt-0 md:flex-1">
-          <div className="flex flex-wrap gap-2 mb-3">
-            {site.tags.map((t) => <span key={t} className="px-2 py-0.5 text-xs bg-lime-100 text-lime-800 rounded-full font-medium">{TAG_LABELS[t] || t}</span>)}
-          </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">{site.name}</h1>
-          <p className="text-lg text-gray-600 mt-2">{site.tagline}</p>
+          <p className="text-sm font-semibold text-mist">{site.tags.map((t) => TAG_LABELS[t] || t).join(', ')}</p>
+          <h1 className="heading text-[2.2rem] md:text-[2.8rem] mt-2">{site.name}</h1>
+          <p className="text-lg text-mist mt-3">{site.tagline}</p>
           <a
             href={site.link}
             target="_blank"
             rel="noopener"
-            className="mt-6 inline-flex items-center px-7 py-3.5 bg-[#A8D400] hover:bg-[#96BC00] text-gray-900 font-semibold rounded-full transition-colors shadow-md"
+            className="btn btn-primary mt-8"
           >
             Go to {siteHost(site)}
             <span className="sr-only"> (opens in a new tab)</span>
-            <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" />
             </svg>
           </a>
         </header>
       </div>
 
-      <div className="max-w-3xl mt-10">
+      <div className="max-w-3xl mt-14">
         <Markdown content={site.content} />
-        <div className="mt-10 p-6 rounded-xl bg-lime-50 border border-lime-200">
-          <p className="font-semibold text-gray-900">Ready to try {site.name}?</p>
-          <a href={site.link} target="_blank" rel="noopener" className="mt-2 inline-block text-lime-800 font-medium underline underline-offset-4">
-            Open {site.name} at {siteHost(site)} →
+        <div className="mt-12 p-7 bg-paper-2 border border-line">
+          <p className="subheading text-lg">Ready to try {site.name}?</p>
+          <a href={site.link} target="_blank" rel="noopener" className="link mt-2 inline-block">
+            Open {site.name} at {siteHost(site)}<span className="sr-only"> (opens in a new tab)</span>
           </a>
-          <p className="text-xs text-gray-500 mt-3">{SITE_NAME} is not affiliated with {site.name}. Preview image © {site.name}.</p>
+          <p className="text-sm text-mist mt-3">{SITE_NAME} is not affiliated with {site.name}. Preview image © {site.name}.</p>
         </div>
       </div>
 
-      <section className="mt-16" aria-labelledby="more-sites">
-        <h2 id="more-sites" className="text-2xl font-bold mb-6">More websites you might like</h2>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="mt-20 border-t border-ink/80 pt-6" aria-labelledby="more-sites">
+        <h2 id="more-sites" className="heading text-[1.75rem] mb-8">More websites you might like</h2>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <Shuffle limit={3} itemClassName="flex *:flex-1 *:min-w-0">{relatedSites(site).map((s) => <SiteCard key={s.slug} site={s} />)}</Shuffle>
         </div>
       </section>

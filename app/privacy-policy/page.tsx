@@ -15,7 +15,7 @@ This Privacy Policy explains how ${SITE_NAME} ("we", "us", "our") collects, uses
 
 We do not require you to create an account. We collect only:
 
-- **Information you send us**, such as your name, email address and message when you contact us by email.
+- **Information you send us**, such as your name, email address, company, project details and budget range when you contact us by email or through our project enquiry form. The form does not store anything on our servers; it opens your own email app so you can review and send the message.
 - **Automatically collected data**, such as browser type, device, pages visited, referring site and approximate location, collected through cookies and similar technologies by our hosting, analytics and advertising partners.
 
 ## Cookies
@@ -36,7 +36,7 @@ Visitors in the European Economic Area, the UK and Switzerland will be asked for
 ## How we use information
 
 - To operate, maintain and improve the Site and its content.
-- To respond to your messages and requests.
+- To respond to your messages, project enquiries and requests, and to prepare proposals you ask for.
 - To measure traffic and display relevant advertising.
 - To detect and prevent abuse or security issues.
 
@@ -48,7 +48,7 @@ Depending on where you live (for example under the GDPR or CCPA/CPRA), you may h
 
 ## Data retention and security
 
-We keep emails only as long as needed to respond and for reasonable record keeping. We use reasonable safeguards, but no method of transmission over the internet is 100% secure.
+We keep enquiry emails only as long as needed to respond, prepare a proposal and keep reasonable business records. Information shared as part of a client project is handled under the agreement for that project. We use reasonable safeguards, but no method of transmission over the internet is 100% secure.
 
 ## Children's privacy
 
@@ -68,5 +68,5 @@ Questions about this policy? Email ${CONTACT_EMAIL}.
 `
 
 export default function PrivacyPolicy() {
-  return <LegalPage title="Privacy Policy" updated="November 21, 2026" content={content} />
+  return <LegalPage title="Privacy Policy" updated="December 15, 2026" content={content} />
 }

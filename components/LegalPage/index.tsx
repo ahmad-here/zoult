@@ -2,12 +2,16 @@ import Markdown from '../Markdown'
 
 export default function LegalPage({ title, updated, content }: { title: string; updated: string; content: string }) {
   return (
-    <div className="max-w-3xl mx-auto px-6 py-8">
-      <h1 className="text-3xl md:text-4xl font-bold">{title}</h1>
-      <p className="text-sm text-gray-500 mt-2">Last updated: {updated}</p>
-      <div className="mt-6">
+    <>
+      <header className="on-dark bg-ink text-paper">
+        <div className="max-w-[1200px] mx-auto px-5 md:px-8 pt-16 pb-10 md:pt-20 md:pb-12">
+          <h1 className="heading text-[2.4rem] sm:text-[3.2rem]">{title}</h1>
+          <p className="text-fog mt-4">Last updated {updated}</p>
+        </div>
+      </header>
+      <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-12 md:py-16">
         <Markdown content={content} />
       </div>
-    </div>
+    </>
   )
 }

@@ -1,11 +1,274 @@
 @import "tailwindcss";
 
+/*
+ * Zoult Developers design tokens: black, grey and white, with neon green as the brand accent.
+ * ink       #000000  dark surfaces, text on light
+ * ink-2     #161616  raised dark surface
+ * paper     #FFFFFF  light surfaces, text on dark
+ * paper-2   #F5F5F5  quiet light panels
+ * mist      #5C5C5C  secondary text on white (6.6:1)
+ * fog       #A3A3A3  secondary text on black (8.4:1)
+ * grey      #8C8C8C  decorative only
+ * neon      #B4E300  accent: fills with black text, or accents on black. Never as text on white.
+ * line      #E5E5E5  hairlines on white
+ * line-dark #262626  hairlines on black
+ */
 @theme {
-  --font-poppins: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #000000;
+  --color-ink-2: #161616;
+  --color-paper: #ffffff;
+  --color-paper-2: #f5f5f5;
+  --color-mist: #5c5c5c;
+  --color-fog: #a3a3a3;
+  --color-grey: #8c8c8c;
+  --color-neon: #b4e300;
+  --color-neon-light: #c8f53a;
+  --color-neon-dim: #9fc800;
+  --color-line: #e5e5e5;
+  --color-line-dark: #262626;
+  --color-danger: #ff8a8a;
+
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  /* 3D reveal transforms can briefly reach past the viewport; never let that cause sideways scroll on phones. */
+  overflow-x: clip;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-neon);
+  color: var(--color-ink);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-neon);
+  }
+}
+
+/* Type scale. Medium weights with tight tracking: confident without shouting. */
+.display {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.heading {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.subheading {
+  font-weight: 550;
+  letter-spacing: -0.018em;
+  line-height: 1.3;
+}
+
+@layer components {
+/* Buttons: pill shape. The arrow (.btn-arrow) nudges forward on hover. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.875rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 550;
+  font-size: 0.975rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 250ms ease,
+    transform 200ms ease;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-arrow {
+  transition: transform 220ms ease;
+}
+.btn:hover .btn-arrow {
+  transform: translateX(3px);
+}
+
+.btn-primary {
+  background: var(--color-neon);
+  color: var(--color-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    0 1px 2px rgb(0 0 0 / 0.2);
+}
+.btn-primary:hover {
+  background: var(--color-neon-light);
+}
+.on-dark .btn-primary {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    0 0 0 1px rgb(180 227 0 / 0.5),
+    0 10px 30px -10px rgb(180 227 0 / 0.55);
+}
+.on-dark .btn-primary:hover {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 0 0 1px rgb(200 245 58 / 0.7),
+    0 14px 40px -10px rgb(180 227 0 / 0.7);
+}
+
+.btn-secondary {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-color: var(--color-line);
+}
+.btn-secondary:hover {
+  border-color: var(--color-ink);
+}
+.on-dark .btn-secondary {
+  background: rgb(255 255 255 / 0.04);
+  color: var(--color-paper);
+  border-color: rgb(255 255 255 / 0.14);
+}
+.on-dark .btn-secondary:hover {
+  background: rgb(255 255 255 / 0.09);
+  border-color: rgb(255 255 255 / 0.3);
+}
+
+.btn-dark {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.btn-dark:hover {
+  background: var(--color-ink-2);
+}
+
+/* Text links */
+.link {
+  color: var(--color-ink);
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-decoration-color: rgb(0 0 0 / 0.3);
+  transition:
+    text-decoration-color 160ms ease,
+    color 160ms ease;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+.on-dark .link {
+  color: var(--color-paper);
+  text-decoration-color: rgb(180 227 0 / 0.6);
+}
+.on-dark .link:hover {
+  color: var(--color-neon);
+  text-decoration-color: var(--color-neon);
+}
+
+/* Dark surfaces: hairline card on black with a faint top light. */
+.surface {
+  position: relative;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.012));
+  border-radius: 1.25rem;
+}
+
+/* Fine grid backdrop that fades out towards the edges. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%);
+}
+
+/* Cursor spotlight for cards (position set by the Spotlight component). */
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 0%), rgb(180 227 0 / 0.11), transparent 45%);
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+}
+
+/* FAQ disclosure */
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary .faq-icon {
+  transition: transform 250ms ease;
+}
+.faq[open] summary .faq-icon {
+  transform: rotate(45deg);
+}
+
+/* Hero fallback and 3D labels */
+@keyframes layer-in {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes label-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.layer {
+  animation: layer-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.layer-label {
+  animation: label-in 500ms ease-out both;
+}
+.hero3d-label {
+  animation: label-in 900ms ease-out both;
 }
 
 .scrollbar-hide {
@@ -16,49 +279,85 @@ html {
   display: none;
 }
 
-@keyframes fade-in {
-  0% { opacity: 0; transform: translateY(10px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-.animate-fade-in {
-  animation: fade-in 0.3s ease-out;
-}
-
 /* Article / long-form typography */
 .prose-zoult {
-  color: #374151;
+  color: #2b2b2b;
   font-size: 1.0625rem;
-  line-height: 1.8;
+  line-height: 1.75;
   overflow-wrap: anywhere;
+  max-width: 70ch;
 }
-.prose-zoult > * + * { margin-top: 1.1em; }
+.prose-zoult > * + * {
+  margin-top: 1.1em;
+}
 .prose-zoult h2 {
-  color: #111827;
+  color: var(--color-ink);
   font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1.3;
-  margin-top: 2em;
-  scroll-margin-top: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin-top: 2.2em;
+  scroll-margin-top: 6rem;
 }
 .prose-zoult h3 {
-  color: #111827;
+  color: var(--color-ink);
   font-size: 1.25rem;
   font-weight: 600;
-  line-height: 1.4;
-  margin-top: 1.6em;
-  scroll-margin-top: 1.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  margin-top: 1.8em;
+  scroll-margin-top: 6rem;
 }
-.prose-zoult ul { list-style: disc; padding-left: 1.4em; }
-.prose-zoult ol { list-style: decimal; padding-left: 1.4em; }
-.prose-zoult li + li { margin-top: 0.4em; }
-.prose-zoult strong { color: #111827; font-weight: 600; }
+.prose-zoult ul {
+  list-style: none;
+  padding-left: 1.4em;
+}
+.prose-zoult ul > li {
+  position: relative;
+}
+.prose-zoult ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.05em;
+  top: 0.62em;
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 999px;
+  background: var(--color-neon);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.55);
+}
+.prose-zoult ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.prose-zoult ol > li::marker {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.prose-zoult li + li {
+  margin-top: 0.45em;
+}
+.prose-zoult strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
 .prose-zoult a {
-  color: #4d6400;
+  color: var(--color-ink);
+  font-weight: 550;
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-.prose-zoult a:hover { color: #000; }
+.prose-zoult a:hover {
+  text-decoration-thickness: 2px;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -49,11 +49,11 @@ async function fallback(site, out) {
     if (r.ok) icon = await sharp(Buffer.from(await r.arrayBuffer())).resize(128, 128, { fit: 'contain', background: '#0000' }).png().toBuffer()
   } catch {}
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a2e05"/><stop offset="1" stop-color="#000"/></linearGradient></defs>
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#262626"/><stop offset="1" stop-color="#000"/></linearGradient></defs>
     <rect width="1200" height="630" fill="url(#g)"/>
     <circle cx="600" cy="230" r="120" fill="#B4E300" fill-opacity="0.12"/>
     <text x="600" y="440" text-anchor="middle" font-family="Poppins, 'Segoe UI', 'DejaVu Sans', Arial" font-size="64" font-weight="700" fill="#fff">${esc(site.name)}</text>
-    <text x="600" y="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', 'DejaVu Sans', Arial" font-size="28" fill="#B4E300">${esc(new URL(site.link).hostname.replace(/^www\./, ''))}</text>
+    <text x="600" y="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', 'DejaVu Sans', Arial" font-size="28" fill="#A6A6A6">${esc(new URL(site.link).hostname.replace(/^www\./, ''))}</text>
   </svg>`
   const layers = icon ? [{ input: icon, left: 536, top: 166 }] : []
   await sharp(Buffer.from(svg)).composite(layers).webp({ quality: 80 }).toFile(out)

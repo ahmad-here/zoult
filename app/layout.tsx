@@ -1,31 +1,35 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Poppins } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import { MotionProvider } from "@/components/Motion";
+import { services } from "@/data/company";
 import {
   ADSENSE_CLIENT,
+  CONTACT_EMAIL,
   GOOGLE_SITE_VERIFICATION,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_URL,
+  SOCIAL_LINKS,
   absoluteUrl,
   asset,
 } from "@/lib/site";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+// Geist: a precise, neutral grotesque. Medium weights and tight tracking for headings.
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL + "/"),
   title: {
-    default: `${SITE_NAME} – Guides on Blogging, SEO, AI & Web Development`,
+    default: `${SITE_NAME} | Web, Mobile and Custom Software Development`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -49,28 +53,47 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#B4E300",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const sameAs = Object.values(SOCIAL_LINKS).filter(Boolean);
   return (
     <html lang="en">
-      <body className={`${poppins.variable} font-poppins antialiased bg-white text-gray-900 overflow-x-hidden`}>
+      <body className={`${geist.variable} font-sans antialiased bg-ink text-ink`}>
         <JsonLd
           data={{
             "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: SITE_NAME,
-            url: absoluteUrl("/"),
-            description: SITE_DESCRIPTION,
-            publisher: { "@type": "Organization", name: SITE_NAME, logo: absoluteUrl("/images/og-image.png") },
+            "@graph": [
+              {
+                "@type": "Organization",
+                "@id": absoluteUrl("/#organization"),
+                name: SITE_NAME,
+                url: absoluteUrl("/"),
+                email: CONTACT_EMAIL,
+                description: SITE_DESCRIPTION,
+                logo: absoluteUrl("/images/og-image.png"),
+                knowsAbout: services.map((s) => s.name),
+                ...(sameAs.length ? { sameAs } : {}),
+                contactPoint: { "@type": "ContactPoint", email: CONTACT_EMAIL, contactType: "sales" },
+              },
+              {
+                "@type": "WebSite",
+                name: SITE_NAME,
+                url: absoluteUrl("/"),
+                description: SITE_DESCRIPTION,
+                publisher: { "@id": absoluteUrl("/#organization") },
+              },
+            ],
           }}
         />
-        <Navbar />
-        <main id="main">{children}</main>
-        <Footer />
+        <MotionProvider>
+          <Navbar />
+          <main id="main" className="bg-paper">{children}</main>
+          <Footer />
+        </MotionProvider>
         {ADSENSE_CLIENT && (
           <Script
             id="adsense"

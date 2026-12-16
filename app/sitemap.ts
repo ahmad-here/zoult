@@ -7,13 +7,13 @@ export const dynamic = 'force-static'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const latest = blogs[0]?.date
-  const pages = ['/', '/blogs/', '/websites/', '/about/', '/contact/', '/privacy-policy/', '/terms/', '/disclaimer/']
+  const pages = ['/', '/services/', '/about/', '/contact/', '/blogs/', '/websites/', '/privacy-policy/', '/terms/', '/disclaimer/']
   return [
     ...pages.map((p) => ({
       url: absoluteUrl(p),
       lastModified: latest,
-      changeFrequency: (p === '/' || p === '/blogs/' ? 'weekly' : 'yearly') as 'weekly' | 'yearly',
-      priority: p === '/' ? 1 : p === '/blogs/' ? 0.9 : 0.4,
+      changeFrequency: (p === '/' || p === '/blogs/' ? 'weekly' : 'monthly') as 'weekly' | 'monthly',
+      priority: p === '/' ? 1 : ['/services/', '/contact/', '/about/'].includes(p) ? 0.9 : p === '/blogs/' ? 0.8 : 0.4,
     })),
     ...blogs.map((b) => ({
       url: absoluteUrl(`/blogs/${b.slug}/`),
